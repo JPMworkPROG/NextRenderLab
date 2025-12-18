@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 /**
  * Home page - Navigation hub for NextRenderLab
@@ -38,7 +39,14 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-zinc-50 p-8 dark:bg-zinc-900">
       <div className="mx-auto max-w-2xl">
-        <h1 className="mb-2 text-3xl font-bold text-zinc-900 dark:text-zinc-100">
+        <h1 className="mb-2 flex items-center gap-3 text-3xl font-bold text-zinc-900 dark:text-zinc-100">
+          <Image
+            src="/logo.png"
+            alt="NextRenderLab Logo"
+            width={90}
+            height={90}
+            className="h-20 w-20"
+          />
           NextRenderLab
         </h1>
         <p className="mb-8 text-zinc-600 dark:text-zinc-400">
