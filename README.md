@@ -1,86 +1,106 @@
-# NextRenderLab — SSR, SSG e ISR na prática (Next.js 14)
+# NextRenderLab
 
-NextRenderLab é um projeto **didático e minimalista** criado para demonstrar, na prática, como funcionam os principais modelos de renderização do **Next.js 14 (App Router)**: **SSG**, **ISR**, **SSR** e **renderização híbrida**.
+Projeto educacional demonstrando diferentes estratégias de renderização do Next.js com exemplos práticos e interativos.
 
-O foco do projeto é **clareza conceitual**. Cada rota existe para representar **um único comportamento**, facilitando a comparação e o entendimento de quando o HTML é gerado, quando o servidor é executado novamente e como o cache influencia o resultado final.
+## 📋 Sobre o Projeto
 
----
+O NextRenderLab é uma aplicação Next.js que explora e demonstra cinco estratégias principais de renderização:
 
-## 🎯 Objetivo
+- **CSR (Client-Side Rendering)** - Renderização no cliente com busca de dados após o carregamento
+- **SSR (Server-Side Rendering)** - Renderização no servidor com HTML hidratado
+- **SSG (Static Site Generation)** - Geração estática no momento do build
+- **ISR (Incremental Static Regeneration)** - Geração estática com revalidação incremental
+- **Hybrid** - Combinação de todas as estratégias em uma única página
 
-Ajudar desenvolvedores a entenderem:
+Cada página demonstra uma estratégia específica com exemplos práticos, informações técnicas e visualizações que ajudam a entender quando e como usar cada abordagem.
 
-- A diferença real entre **SSG, ISR e SSR**
-- Como o **Next.js 14 decide** entre renderização estática ou dinâmica
-- O papel do **cache do `fetch()`** na renderização
-- Como **misturar dados estáticos e dinâmicos na mesma página**
-- Boas práticas com **Server Components** no App Router
+## 🚀 Tecnologias
 
----
+- **Next.js** 16.0.10 (App Router)
+- **React** 19.2.1
+- **TypeScript** 5
+- **Tailwind CSS** 4
 
-## 🧠 Conceitos abordados
+## 📦 Instalação
 
-- **SSG (Static Site Generation)**  
-  Páginas geradas no build e servidas como HTML estático.
+Clone o repositório e instale as dependências:
 
-- **ISR (Incremental Static Regeneration)**  
-  Conteúdo estático com revalidação automática, sem rebuild completo.
+```bash
+npm install
+```
 
-- **SSR (Server-Side Rendering)**  
-  Renderização a cada request, ideal para dados em tempo real ou dependentes do usuário.
+## 🛠️ Desenvolvimento
 
-- **Renderização híbrida**  
-  Combinação de SSG/ISR e SSR na mesma rota, usando componentes separados.
+Execute o servidor de desenvolvimento:
 
----
+```bash
+npm run dev
+```
 
-## 🧪 Estrutura das rotas
+Abra [http://localhost:3000](http://localhost:3000) no navegador para ver a aplicação.
 
-| Rota       | Estratégia | Descrição |
-|------------|-----------|-----------|
-| `/ssg`     | SSG       | Página totalmente estática, gerada no build |
-| `/isr`     | ISR       | Página estática com revalidação automática |
-| `/ssr`     | SSR       | Página renderizada a cada request |
-| `/hybrid`  | Híbrida   | Conteúdo estático + dados em tempo real |
+A página inicial serve como hub de navegação para explorar as diferentes estratégias de renderização.
 
-Cada rota contém código simples e explícito, com foco em **comportamento de renderização**, não em complexidade de negócio.
+## 🏗️ Build
 
----
+Para criar uma build de produção:
 
-## ⚙️ Como o Next.js 14 decide a renderização
+```bash
+npm run build
+```
 
-No App Router, a renderização **não é definida pela página**, mas sim por:
+Para iniciar o servidor de produção:
 
-- Estratégia de cache do `fetch()`
-  - `cache: 'force-cache'` → SSG / ISR
-  - `cache: 'no-store'` → SSR
-- Uso de APIs dinâmicas (`cookies()`, `headers()`)
-- Configurações como `revalidate`
+```bash
+npm start
+```
 
-Este projeto explora essas decisões de forma isolada e intencional.
+## 📚 Estrutura do Projeto
 
----
+```
+app/
+├── page.tsx          # Página inicial com navegação
+├── layout.tsx        # Layout raiz da aplicação
+├── csr/              # Demonstração de Client-Side Rendering
+├── ssr/              # Demonstração de Server-Side Rendering
+├── ssg/              # Demonstração de Static Site Generation
+├── isr/              # Demonstração de Incremental Static Regeneration
+├── hybrid/           # Demonstração híbrida combinando todas as estratégias
+└── components/       # Componentes reutilizáveis
+```
 
-## 🏗️ Tecnologias utilizadas
+## 🎯 Estratégias de Renderização
 
-- Next.js 14
-- React Server Components
-- App Router
-- Fetch API com cache control
-- TypeScript
+### CSR - Client-Side Rendering
+- Componentes marcados com `"use client"`
+- Busca de dados usando `useEffect` + `fetch()`
+- Dados carregados após o carregamento da página
 
----
+### SSR - Server-Side Rendering
+- Páginas assíncronas no servidor
+- `fetch()` com `cache: 'no-store'`
+- HTML pré-renderizado entregue ao cliente
 
-## 📚 Referências
+### SSG - Static Site Generation
+- Páginas geradas no momento do build
+- `fetch()` com `cache: 'force-cache'`
+- Conteúdo estático até o próximo build
 
-- https://nextjs.org/docs/app
-- https://nextjs.org/docs/app/building-your-application/rendering
-- https://nextjs.org/docs/app/building-your-application/data-fetching
-- https://nextjs.org/docs/app/building-your-application/caching
-- https://nextjs.org/docs/app/building-your-application/routing/loading-ui-and-streaming
+### ISR - Incremental Static Regeneration
+- Páginas estáticas com revalidação incremental
+- `fetch()` com `next: { revalidate: 20 }`
+- Conteúdo atualizado em segundo plano
 
----
+### Hybrid
+- Combinação de SSG, ISR, SSR e CSR
+- Demonstra uso prático de múltiplas estratégias na mesma página
+
+## 📖 Recursos
+
+- [Documentação do Next.js](https://nextjs.org/docs)
+- [Next.js App Router](https://nextjs.org/docs/app)
+- [Data Fetching no Next.js](https://nextjs.org/docs/app/building-your-application/data-fetching)
 
 ## 📄 Licença
 
-MIT
+Este é um projeto educacional de código aberto.
